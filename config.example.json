@@ -1,0 +1,80 @@
+{
+  "name": "My Starknet worker",
+  "chainId": "SN_SEPOLIA",
+  "relays": [
+    "wss://relay.k1.sv"
+  ],
+  "viewerUrl": null,
+  "rpcUrl": "https://starknet-sepolia-rpc.publicnode.com",
+  "trust": {
+    "mode": "open",
+    "users": [],
+    "pending": [],
+    "invites": []
+  },
+  "publicStatus": true,
+  "paused": false,
+  "pollBlocks": 10,
+  "feePerBuyUsdc": "0.05",
+  "minAmountInUsdc": "20",
+  "gasMarginPct": 20,
+  "gardenAppId": null,
+  "executorAddress": null,
+  "limits": {
+    "requestsPerPubkeyPerMinute": 20,
+    "rpcConcurrency": 8,
+    "rpcQueue": 64,
+    "jobRunPerJobPerMinute": 6,
+    "jobWatchPerJobPerHour": 12
+  },
+  "adapters": {
+    "refill": {
+      "enabled": true,
+      "workerAddress": "0x... gas account of the refill lane; its key goes ONLY in env STARKNET_WORKER_PRIVATE_KEY_REFILL",
+      "allowedClassHashes": [
+        "0x... class hash of the audited RefillRegistry build"
+      ],
+      "allowedRegistries": [
+        "0x... this operator's RefillRegistry"
+      ],
+      "allowAnyRegistry": false,
+      "limits": {
+        "proposalTtlSeconds": 600,
+        "maxFeeFri": "300000000000000000",
+        "perRegistryDailyGasFri": "1000000000000000000",
+        "perOwnerDailyGasFri": "1000000000000000000",
+        "dailyGasBudgetFri": "2000000000000000000",
+        "submitsPerSignerPerHour": 6
+      },
+      "convert": {
+        "minConvertUsdc": 20,
+        "maxConvertUsdc": 500,
+        "slippage": 0.005,
+        "minNetBps": 9850,
+        "proposalTtlSeconds": 600,
+        "submitsPerAccountPerHour": 6,
+        "proposalsPerAccountPerHour": 12,
+        "deploySponsorMaxFri": "100000000000000000",
+        "outsideCaller": "worker"
+      }
+    },
+    "dca": {
+      "enabled": false,
+      "workerAddress": "0x... DCA gas account = executorAddress; its key goes ONLY in env STARKNET_WORKER_PRIVATE_KEY_DCA",
+      "allowedClassHashes": [
+        "0x... audited DcaRegistry class hash"
+      ],
+      "allowedRegistries": [
+        "0x... DcaRegistry address"
+      ],
+      "startBlock": 0,
+      "routes": "avnu",
+      "limits": {
+        "maxFeeFri": "500000000000000000",
+        "dailyGasBudgetFri": "5000000000000000000",
+        "perRegistryDailyGasFri": "5000000000000000000",
+        "perOwnerDailyGasFri": "1000000000000000000"
+      }
+    }
+  }
+}

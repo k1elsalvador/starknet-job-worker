@@ -1,0 +1,36 @@
+{
+  "name": "starknet-job-worker",
+  "version": "0.1.0",
+  "description": "Generic Starknet job worker: executes authorized actions on Starknet contracts on schedule or on request, pays gas from one account per adapter, and answers viewers over Nostr. Adapters: refill (kiosk treasury refills, absorbed from refill-worker). Holds no user keys.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "starknet-job-worker": "bin/starknet-job-worker.js"
+  },
+  "main": "core/worker.js",
+  "scripts": {
+    "start": "node bin/starknet-job-worker.js start",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\" \"adapters/*/test/*.test.js\"",
+    "generate-identity": "node tools/generate-identity.js",
+    "smoke": "node --no-warnings tools/smoke.js",
+    "e2e:setup": "node tools/e2e/setup.js",
+    "e2e": "node --no-warnings tools/e2e/run.js",
+    "e2e:allowlist": "node --no-warnings tools/e2e/allowlist.js",
+    "loadtest": "node --test test/load.test.js",
+    "e2e:dca": "node --no-warnings tools/e2e/dca.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "nostr-tools": "^2.24.3",
+    "starknet": "^10.8.0",
+    "starknet-worker-protocol": "git+https://github.com/k1elsalvador/starknet-worker-protocol.git#v0.1.0",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@scure/bip32": "^2.0.0",
+    "@scure/bip39": "^2.0.0"
+  }
+}

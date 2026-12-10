@@ -1,0 +1,206 @@
+{
+ "account": "0x04e7382d24c68e58c2e1b25c0bb625e983d05cd5b833751c31eb25756e80d1db",
+ "avnu": {
+  "sellAmount": "0x1587c10",
+  "buyAmount": "0x710e",
+  "calls": [
+   {
+    "contractAddress": "0x33068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb",
+    "entrypoint": "approve",
+    "calldata": [
+     "0x4270219d365d6b017231b52e92b3fb5d7c8378b05e9abc97724537a80e93b0f",
+     "0x1587c10",
+     "0x0"
+    ]
+   },
+   {
+    "contractAddress": "0x4270219d365d6b017231b52e92b3fb5d7c8378b05e9abc97724537a80e93b0f",
+    "entrypoint": "multi_route_swap",
+    "calldata": [
+     "0x33068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb",
+     "0x1587c10",
+     "0x0",
+     "0x787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+     "0x710e",
+     "0x0",
+     "0x707d",
+     "0x0",
+     "0x4e7382d24c68e58c2e1b25c0bb625e983d05cd5b833751c31eb25756e80d1db",
+     "0x0",
+     "0x0",
+     "0x1",
+     "0x33068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb",
+     "0x787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+     "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+     "0xe8d4a51000",
+     "0x6",
+     "0x33068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb",
+     "0x787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+     "0x20c49ba5e353f80000000000000000",
+     "0x3e8",
+     "0x0",
+     "0x36910cf5ea00000000000000000"
+    ]
+   }
+  ]
+ },
+ "garden": {
+  "create": {
+   "order_id": "c5912a8187b8bb63dabf48b4097c99fc691076f85ef117f78dca6d634ef49275",
+   "approval_transaction": {
+    "to": "0x787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+    "selector": "0x219209e083275171774dab1df80982e9df2096516f06319c5c6d71ae0a8480c",
+    "calldata": [
+     "0x3ea2a07a13b899994c25da0ff2c68815468a4e4cc00a3eb8b15be94000631d0",
+     "0xffffffffffffffffffffffffffffffff",
+     "0xffffffffffffffffffffffffffffffff"
+    ]
+   },
+   "initiate_transaction": {
+    "to": "0x3ea2a07a13b899994c25da0ff2c68815468a4e4cc00a3eb8b15be94000631d0",
+    "selector": "0x2aed25fcd0101fcece997d93f9d0643dfa3fbd4118cae16bf7d6cd533577c28",
+    "calldata": [
+     "0x15cfd8be6cfe1685eb8e5bd7c4ff904ae80f3cc2d0ff5c8fdabfd34e5966a86",
+     "0xa8c0",
+     "0x74e7",
+     "0x0",
+     "0x60159c00c0ffd6f77b3c623ec61952d1",
+     "0x17f11fbe22887d3cf66946db5b11e440"
+    ]
+   },
+   "typed_data": {
+    "domain": {
+     "chainId": "0x534e5f4d41494e",
+     "name": "HTLC",
+     "revision": "1",
+     "version": "0x32"
+    },
+    "message": {
+     "amount": {
+      "high": "0x0",
+      "low": "0x74e7"
+     },
+     "redeemer": "616612692108546654082787036624000443751042218654465448282371249277700041350",
+     "secretHash": [
+      "127718089945009737960903938513089155793",
+      "31824231264696045113034823086382376000"
+     ],
+     "timelock": "43200",
+     "valid_until": "17215283",
+     "verifyingContract": "1770670837953904237390404741407670214378128920886470038287331372213551378896"
+    },
+    "primaryType": "Initiate",
+    "types": {
+     "Initiate": [
+      {
+       "name": "redeemer",
+       "type": "ContractAddress"
+      },
+      {
+       "name": "amount",
+       "type": "u256"
+      },
+      {
+       "name": "timelock",
+       "type": "u128"
+      },
+      {
+       "name": "secretHash",
+       "type": "u128*"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "ContractAddress"
+      },
+      {
+       "name": "valid_until",
+       "type": "u128"
+      }
+     ],
+     "StarknetDomain": [
+      {
+       "name": "name",
+       "type": "shortstring"
+      },
+      {
+       "name": "version",
+       "type": "shortstring"
+      },
+      {
+       "name": "chainId",
+       "type": "shortstring"
+      },
+      {
+       "name": "revision",
+       "type": "shortstring"
+      }
+     ]
+    }
+   },
+   "valid_until": 17215283
+  },
+  "record": {
+   "source_swap": {
+    "created_at": "2026-10-31T05:35:35.234Z",
+    "asset": "starknet:strkbtc",
+    "swap_id": "1addb55063463a146f1441843c6dc8c51e119e9cf0ab473775673b00f55ba1b",
+    "chain": "starknet",
+    "initiator": "0x04e7382d24c68e58c2e1b25c0bb625e983d05cd5b833751c31eb25756e80d1db",
+    "redeemer": "0x15cfd8be6cfe1685eb8e5bd7c4ff904ae80f3cc2d0ff5c8fdabfd34e5966a86",
+    "timelock": 43200,
+    "amount": "29927",
+    "original_amount": "29927",
+    "filled_amount": "0",
+    "asset_price": 77183.7,
+    "secret_hash": "60159c00c0ffd6f77b3c623ec61952d117f11fbe22887d3cf66946db5b11e440",
+    "secret": "",
+    "htlc_address": "0x3ea2a07a13b899994c25da0ff2c68815468a4e4cc00a3eb8b15be94000631d0",
+    "token_address": "0x0787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+    "required_confirmations": 1,
+    "current_confirmations": 0,
+    "initiate_tx_hash": "",
+    "redeem_tx_hash": "",
+    "refund_tx_hash": "",
+    "deposit_tx_hash": "",
+    "initiate_block_number": null,
+    "redeem_block_number": null,
+    "refund_block_number": null,
+    "initiate_timestamp": null,
+    "redeem_timestamp": null,
+    "refund_timestamp": null
+   },
+   "destination_swap": {
+    "created_at": "2026-10-31T05:35:35.234Z",
+    "asset": "bitcoin:btc",
+    "swap_id": "bc1p8dwy0sdelpev7sd83kfta6mfw4fn07lsr8wfkwjwvzj9ak9w7gysrzek8z",
+    "chain": "bitcoin",
+    "initiator": "ba9a7a482da22ce787415a2d9413188ca4d9eacaeeb147aaaa03efa22fcb5d63",
+    "redeemer": "bc1qlfmsxtcaf5f9f6k4g4vcng88tp88g8atl2c5pa",
+    "timelock": 12,
+    "amount": "29837",
+    "original_amount": "29837",
+    "filled_amount": "0",
+    "asset_price": 77183.7,
+    "secret_hash": "60159c00c0ffd6f77b3c623ec61952d117f11fbe22887d3cf66946db5b11e440",
+    "secret": "",
+    "htlc_address": "primary",
+    "token_address": "primary",
+    "required_confirmations": 0,
+    "current_confirmations": 0,
+    "initiate_tx_hash": "",
+    "redeem_tx_hash": "",
+    "refund_tx_hash": "",
+    "deposit_tx_hash": "",
+    "initiate_block_number": null,
+    "redeem_block_number": null,
+    "refund_block_number": null,
+    "initiate_timestamp": null,
+    "redeem_timestamp": null,
+    "refund_timestamp": null,
+    "delegate": "7fc55e16c17cc88d8aea5da7e02043824b43c6d24e485a9bac75ec9a7368dbb6"
+   }
+  },
+  "assetHtlc": "0x3ea2a07a13b899994c25da0ff2c68815468a4e4cc00a3eb8b15be94000631d0",
+  "assetToken": "0x0787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135"
+ }
+}

@@ -1,0 +1,14 @@
+node_modules/
+config.json
+secret.key
+*.db
+*.db-wal
+*.db-shm
+.env
+env
+tools/e2e/.e2e-state.json
+tools/e2e/.e2e-home/
+tools/e2e/.e2e-*-home/
+tools/e2e/.e2e-dca.log
+tools/e2e/.e2e-dca-result.json
+tools/.probe-tmp.mjs

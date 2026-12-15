@@ -1,4 +1,6 @@
 // `adapters.dca` in config.json. The gas key comes from the environment only (STARKNET_WORKER_PRIVATE_KEY_DCA).
+import { parseFaucet } from "./faucet.js";
+
 const HEX = /^0x[0-9a-fA-F]{1,64}$/;
 
 function fri(v, name, where, fallback) {
@@ -40,5 +42,6 @@ export function parseDcaSection(s, env = process.env, chainId) {
   return {
     enabled: true, workerAddress: s.workerAddress, privateKey, allowedClassHashes: classHashes, allowedRegistries: registries,
     routes, permissionless, startBlock: s.startBlock, limits,
+    faucet: parseFaucet(s.faucet, { chainId, routes }),
   };
 }

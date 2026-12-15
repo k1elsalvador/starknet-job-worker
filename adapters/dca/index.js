@@ -10,6 +10,8 @@
 import { ProtocolError, hex, parseJobKey } from "starknet-worker-protocol";
 import { DcaChain, SELECTORS, decodeExecuted, decodePlanCreated } from "./chain.js";
 import { avnuQuote, avnuRoutes, mockRoutes } from "./routes.js";
+import { formatUnits, units } from "./units.js";
+import { createFaucet } from "./faucet.js";
 
 export const KIND = "dca";
 const ZERO = "0x0";
@@ -18,19 +20,7 @@ const CLOCK_SKEW_RETRY_S = 15;
 const ORACLE_RETRY_S = 60;
 const DISCOVER_MAX_RANGE = 10_000;
 
-/** "0.05" → 50000 at 6 decimals; exact, no floats. */
-export function units(decimal, decimals = 6) {
-  const m = /^(\d+)(?:\.(\d+))?$/.exec(String(decimal));
-  if (!m) throw new Error(`not a decimal amount: ${decimal}`);
-  const frac = (m[2] ?? "").padEnd(decimals, "0");
-  if (frac.length > decimals) throw new Error(`too many decimals: ${decimal}`);
-  return BigInt(m[1]) * 10n ** BigInt(decimals) + BigInt(frac || "0");
-}
-export const formatUnits = (x, decimals = 6) => {
-  const s = BigInt(x).toString().padStart(decimals + 1, "0");
-  const frac = s.slice(-decimals).replace(/0+$/, "");
-  return `${s.slice(0, -decimals)}${frac ? `.${frac}` : ""}`;
-};
+export { units, formatUnits };
 
 /**
  * @param {object} o
@@ -48,6 +38,12 @@ export function createDcaAdapter({ config, core, chain: injected }) {
   const fee = () => units(core.getFeePolicy().feePerBuyUsdc);
   const minAmount = () => units(core.getFeePolicy().minAmountInUsdc);
   const me = () => BigInt(chain.address);
+  const faucet = config.faucet && core.store
+    ? createFaucet({
+      settings: config.faucet, chain, strk: core.constants.tokens.strk.address, registry: chain.allowedRegistries[0],
+      ledger: core.store.map("dca-faucet"), limiter: core.limiter, maxFeeFri: config.limits.maxFeeFri, now, log,
+    })
+    : null;
 
   async function routesFor(registry, swapIn) {
     const info = await chain.registryInfo(registry);
@@ -77,8 +73,9 @@ export function createDcaAdapter({ config, core, chain: injected }) {
     classHashes: [...chain.allowedClassHashes],
     gasLane: chain,
     chain,
-    wireMethods: [],
+    wireMethods: faucet ? ["faucet.drip"] : [],
     mutating: new Set(),
+    service: faucet ? { handle: (name, params, ctx) => faucet.drip(params, ctx) } : undefined,
 
     async discover(_lane, cursor, { block } = {}) {
       const next = { ...(cursor && typeof cursor === "object" ? cursor : {}) };

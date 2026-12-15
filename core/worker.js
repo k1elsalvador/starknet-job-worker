@@ -87,14 +87,14 @@ export function createWorker({ home, env = process.env, log = console, pool, pro
       config,
       core: { ...core, limiter: new Limiter({ store, ns: "refill" }), ledger: store.map("refill-ledger"), proposals: store.map("refill-convert") },
     }),
-    dca: (config) => createDcaAdapter({ config, core: { ...core, now: nowS, log: (m) => log.log?.(`[dca] ${m}`) } }),
+    dca: (config) => createDcaAdapter({ config, core: { ...core, now: nowS, limiter: new Limiter({ store, ns: "dca-faucet" }), log: (m) => log.log?.(`[dca] ${m}`) } }),
   };
   for (const [kind, section] of Object.entries(cfg.adapters)) {
     const make = factories[kind];
     if (!make) throw new Error(`no adapter implementation for "${kind}"`);
     const a = make(section, core);
     adapters.set(kind, a);
-    lanes.set(kind, { lane: a.gasLane, limiter: a.service?.deps.limiter ?? new Limiter({ store, ns: kind }), limits: section.limits });
+    lanes.set(kind, { lane: a.gasLane, limiter: a.service?.deps?.limiter ?? new Limiter({ store, ns: kind }), limits: section.limits });
   }
 
   scheduler = createScheduler({

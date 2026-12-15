@@ -6,7 +6,18 @@ import { SimplePool, useWebSocketImplementation } from "nostr-tools/pool";
 import { normalizeURL } from "nostr-tools/utils";
 import { FRESHNESS_WINDOW_S } from "starknet-worker-protocol";
 
-useWebSocketImplementation(WebSocket);
+// nostr-tools (2.26.x) clears ws.onerror in handleHardClose and then calls ws.close() on a socket that
+// is still CONNECTING after its connection timeout; ws emits 'error' for that on the next tick, and an
+// 'error' with no listener kills the process. Keep one no-op listener on every socket so a relay timeout
+// stays a relay timeout; nostr-tools' own onerror/onclose handling is unchanged.
+export class SafeWebSocket extends WebSocket {
+  constructor(...args) {
+    super(...args);
+    this.on("error", () => {});
+  }
+}
+
+useWebSocketImplementation(SafeWebSocket);
 
 const RESUBSCRIBE_BACKOFF_MS = [5000, 10000, 30000, 60000];
 
